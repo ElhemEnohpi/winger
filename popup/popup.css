@@ -15,7 +15,15 @@ Test list:
     --popup-row-button-count: 0;
     --tabcount-width: 2rem;
     --tabcount-x-margin: .8rem;
-    --popup-width: calc(var(--popup-row-button-count) * var(--popup-button-size) + var(--popup-name-width) + var(--tabcount-width));
+    --popup-name-scale: .75; /* for testing, to be added to preferences */
+    --popup-name-width-min: calc(200px - var(--tabcount-width));
+    --popup-name-width-max: calc(800px - var(--popup-row-button-count) * var(--popup-button-size) - var(--tabcount-width));
+    --popup-name-width-custom: calc(
+        var(--popup-name-width-min)
+        + (var(--popup-name-width) - var(--popup-name-width-min)) * clamp(0, 2 * var(--popup-name-scale), 1)
+        + (var(--popup-name-width-max) - var(--popup-name-width)) * clamp(0, 2 * var(--popup-name-scale) - 1, 1)
+    );
+    --popup-width: calc(var(--popup-row-button-count) * var(--popup-button-size) + var(--popup-name-width-custom, var(--popup-name-width)) + var(--tabcount-width));
     --max-list-height: 42rem;
 
     scrollbar-width: none;
@@ -184,7 +192,8 @@ input {
 
 .name {
     height: var(--popup-name-height);
-    flex-grow: 1;
+    flex: 1 1 0;
+    min-width: 0;
     border-radius: var(--border-radius);
     margin-left: .25rem;
     text-overflow: ellipsis;
