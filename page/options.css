@@ -89,6 +89,21 @@ button {
     right: 0;
 }
 
+/* Range slider with a tick at its midpoint (the default) */
+.slider-default {
+    position: relative;
+    display: flex;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: -6px;
+        height: 5px;
+        margin-left: -1px;
+        border-left: 2px solid currentColor;
+    }
+}
 
 /* Utilities */
 

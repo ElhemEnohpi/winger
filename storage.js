@@ -40,6 +40,8 @@ export const STORED_PROPS = {
 
     theme: '',
     compact_popup: false,
+    popup_name_width_custom: false,
+    popup_name_width_scale: 50, // 0-100; 50 gives the default name width
     open_help_on_update: true,
 
     // Non-settings (prefixed "_")
@@ -145,6 +147,8 @@ function getDefaultsDict(keys) {
  * @typedef PopupConfig
  * @property {boolean} allow_private
  * @property {boolean} compact_popup
+ * @property {boolean} popup_name_width_custom
+ * @property {number} popup_name_width_scale
  * @property {boolean} set_title_preface
  * @property {boolean} show_popup_bring_btn
  * @property {boolean} show_popup_send_btn
@@ -160,6 +164,8 @@ function getDefaultsDict(keys) {
 export async function getPopupConfig() {
     const POPUP_SETTING_KEYS = [
         'compact_popup',
+        'popup_name_width_custom',
+        'popup_name_width_scale',
         'set_title_preface',
         'show_popup_bring_btn',
         'show_popup_send_btn',

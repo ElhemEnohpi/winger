@@ -37,6 +37,7 @@ function init({ fgWinfo, bgWinfos, config }) {
     const hasName = fgWinfo.givenName || bgWinfos.find(winfo => winfo.givenName);
     $body.classList.toggle('nameless', !hasName);
     $body.classList.toggle('compact', FLAGS.compact_popup);
+    initNameWidth();
 
     Status.init(fgWinfo, bgWinfos);
     Omnibox.init();
@@ -51,6 +52,20 @@ function init({ fgWinfo, bgWinfos, config }) {
         });
     }
     Omnibox.respondIfFilled();
+}
+
+/**
+ * If custom name width is enabled, set `--popup-name-scale` (0-1) for popup.css to use.
+ * Left undefined otherwise, which makes popup.css use the default `--popup-name-width`.
+ */
+function initNameWidth() {
+    if (!FLAGS.popup_name_width_custom)
+        return;
+    const scale = +FLAGS.popup_name_width_scale;
+    if (!Number.isFinite(scale))
+        return;
+    const scaleClamped = Math.min(Math.max(scale, 0), 100) / 100;
+    document.documentElement.style.setProperty('--popup-name-scale', scaleClamped);
 }
 
 function initError() {

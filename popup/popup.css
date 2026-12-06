@@ -15,7 +15,6 @@ Test list:
     --popup-row-button-count: 0;
     --tabcount-width: 2rem;
     --tabcount-x-margin: .8rem;
-    --popup-name-scale: .75; /* for testing, to be added to preferences */
     --popup-name-width-min: calc(200px - var(--tabcount-width));
     --popup-name-width-max: calc(800px - var(--popup-row-button-count) * var(--popup-button-size) - var(--tabcount-width));
     --popup-name-width-custom: calc(

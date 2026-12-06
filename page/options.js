@@ -301,6 +301,36 @@ async function onFieldChanged({ target: $field }) {
 }
 
 /**
+ * Make a range slider "stick" to its midpoint (the default) when used with the pointer.
+ * Not applied to keyboard input, so that arrow keys can step through the midpoint normally.
+ */
+const SliderSnap = {
+    RADIUS: 4,
+    isPointerInput: false,
+
+    /** @param {{ target: HTMLInputElement }} event */
+    onPointerDown({ target: $field }) {
+        SliderSnap.isPointerInput = $field.type === 'range';
+    },
+
+    onKeyDown() {
+        SliderSnap.isPointerInput = false;
+    },
+
+    /**
+     * @listens Event - input and change in $form
+     * @param {{ target: HTMLInputElement }} event
+     */
+    snap({ target: $field }) {
+        if (!SliderSnap.isPointerInput || $field.type !== 'range')
+            return;
+        const midpoint = (+$field.min + +$field.max) / 2;
+        if (Math.abs($field.value - midpoint) <= SliderSnap.RADIUS)
+            $field.value = midpoint;
+    },
+};
+
+/**
  * @listens MouseEvent - click in $form
  * @param {{ target: HTMLElement }} event
  */
@@ -317,3 +347,8 @@ init();
 browser.permissions.onRemoved.addListener(onPermissionRemoved);
 $form.addEventListener('change', onFieldChanged);
 $form.addEventListener('click', onFormClicked);
+
+$form.addEventListener('pointerdown', SliderSnap.onPointerDown);
+$form.addEventListener('keydown', SliderSnap.onKeyDown);
+$form.addEventListener('input', SliderSnap.snap);
+$form.addEventListener('change', SliderSnap.snap, true); // Capture phase, so it runs before onFieldChanged saves the value

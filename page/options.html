@@ -117,6 +117,14 @@
           <label><input class="setting" type="radio" name="theme" value="dark"> <span>Dark</span></label>
         </div>
         <label><input class="setting" type="checkbox" name="compact_popup"> <span>Compact pop-up panel</span></label>
+        <div class="flex gap">
+          <label><input class="setting" type="checkbox" name="popup_name_width_custom"> <span>Set pop-up panel width:</span></label>
+          <label>
+            <span>min</span>
+            <span class="slider-default"><input class="setting" type="range" min="0" max="100" step="1" data-enabled-by="popup_name_width_custom" name="popup_name_width_scale"></span>
+            <span>max</span>
+          </label>
+        </div>
         <label><input class="setting" type="checkbox" name="open_help_on_update"> <span>Open Help page after every Winger update
           <br><small>Excluding patch updates</small>
         </span></label>
